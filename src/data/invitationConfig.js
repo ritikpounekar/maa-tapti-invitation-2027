@@ -20,7 +20,7 @@ import song from '../assets/song.mp3';               // CHANGE BHAJAN / AUDIO HE
 export const assets = { murti, ghat, surat, gallery: [yatra2, yatra1, yatra3, yatra4, river, darshan1, darshan2, darshan3], poster, song };
 
 // YAHAN APNI WEBSITE KA LINK DALEIN
-export const siteUrl = '';
+export const siteUrl = 'https://maa-tapti-padyatra-nimantran-2027.vercel.app';
 
 export const share = {
   label: 'अन्य श्रद्धालुओं को WhatsApp पर भेजें',

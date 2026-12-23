@@ -93,3 +93,11 @@ keep = cv2.GaussianBlur(np.maximum(keep, bells.astype(np.float32)), (0, 0), 3)
 ramp = np.clip((428 - yy) / 110, 0, 1)
 t[..., 3] *= np.maximum(ramp, keep)
 save(Image.fromarray(t.astype(np.uint8)), 'royal-top', q=88)
+
+# Browser tab ka gol logo: mukh aur mukut
+face = Image.open(N + 'maa-tapti-cutout.png').convert('RGBA').crop((470, 310, 1070, 910))
+fav = Image.new('RGBA', face.size, (90, 12, 10, 255)); fav.alpha_composite(face)
+ring = Image.new('L', (1920, 1920), 0); ImageDraw.Draw(ring).ellipse((0, 0, 1919, 1919), fill=255)
+d = ImageDraw.Draw(fav); d.ellipse((2, 2, 597, 597), outline=(233, 189, 92, 255), width=20)
+fav.putalpha(ring.resize(face.size, Image.LANCZOS))
+fav.resize((192, 192), Image.LANCZOS).save('public/favicon.png', optimize=True)

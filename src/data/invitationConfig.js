@@ -23,7 +23,10 @@ export const assets = { murti, ghat, surat, gallery: [yatra2, yatra1, yatra3, ya
 export const siteUrl = 'https://maa-tapti-padyatra-nimantran-2027.vercel.app';
 
 export const share = {
-  label: 'अन्य श्रद्धालुओं को WhatsApp पर भेजें',
+  label: 'अन्य श्रद्धालुओं को निमंत्रण भेजें',
+  title: 'माँ ताप्ती सम्पूर्ण परिक्रमा पदयात्रा 2027',
+  sheetTitle: 'निमंत्रण साझा करें',
+  hint: 'Instagram/Snapchat के लिए फ़ोन का शेयर मेन्यू खुलेगा।',
   message:
     '॥ जय माँ ताप्ती ॥\n\nसूर्यपुत्री माँ ताप्ती के पावन आशीर्वाद से आप सपरिवार सादर आमंत्रित हैं।\n\n*माँ ताप्ती सम्पूर्ण परिक्रमा पदयात्रा 2027*\n02 जनवरी से 04 मार्च 2027 — मुलताई से सूरत तक\n\nनिमंत्रण देखें:',
 };
@@ -34,6 +37,16 @@ export const timers = {
 };
 
 export const text = {
+  ads: {
+    tickerHeading: 'व्यापारिक विज्ञापन एवं प्रचार',
+    heading: 'हमारे विज्ञापन सहयोगी',
+    sub: 'माँ ताप्ती की पावन परिक्रमा पदयात्रा में सहयोग प्रदान करने वाले हमारे व्यापारिक विज्ञापन सहयोगियों का हार्दिक आभार।',
+    ctaTitle: 'आप भी अपने व्यापार का प्रचार करवाएँ!',
+    ctaBody: 'अपनी दुकान, प्रतिष्ठान, व्यवसाय या कंपनी का विज्ञापन इस वेबसाइट पर लगवाएँ और हजारों श्रद्धालुओं तक अपनी पहचान पहुँचाएँ। ऐसे और भी डिजिटल कार्ड्स बनवाने हेतु भी संपर्क कर सकते हैं।',
+    ctaContact: 'आज ही संपर्क करें',
+    ctaTag: 'आपका व्यवसाय, हमारी वेबसाइट पर!',
+    call: 'कॉल करें',
+  },
   cover: {
     om: 'ॐ',
     title: 'माँ ताप्ती',
@@ -87,8 +100,14 @@ export const details = [
 
 export const contact = {
   heading: 'संपर्क:',
-  name: 'संजय (राजू) पाटणकर',            // CHANGE CONTACT NAME HERE
-  phones: ['9425440540', '7999842933'],  // CHANGE NUMBERS HERE (pehla number WhatsApp + Call button par)
+  // pehle member ka pehla number WhatsApp + Call button par
+  members: [
+    { name: 'संजय (राजू) पाटनकर', phones: ['9425440540', '7999842933'] },
+    { name: 'पं. सौरभ जोशी', phones: ['7415696929'] },
+    { name: 'सुनील वानखेडे', phones: ['9340165507'] },
+    { name: 'राजेश जैन', phones: ['9425663963'] },
+    { name: 'ललित हारोडे', phones: ['9406567460'] },
+  ],
   whatsappMessage:
     'जय माँ ताप्ती! मुझे माँ ताप्ती सम्पूर्ण परिक्रमा पदयात्रा 2027 के बारे में जानकारी चाहिए।',
   whatsappLabel: 'WhatsApp पर संपर्क करें',

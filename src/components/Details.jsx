@@ -5,6 +5,7 @@ import { Divider, Frieze, Mandala } from './Decor';
 import scroll from '../assets/web/scroll.webp';
 import wall from '../assets/web/wall.webp';
 import lotus from '../assets/web/lotus.webp';
+import Ticker from './Ticker';
 import { details, text } from '../data/invitationConfig';
 
 const ICONS = { calendar: CalendarDays, flag: Flag, clock: Clock3, foot: Footprints, map: Map, tent: Tent, route: Route };
@@ -26,7 +27,7 @@ const reveal = { initial: { opacity: 0, y: 26 }, whileInView: { opacity: 1, y: 0
 export default forwardRef(function Details(_, ref) {
   return (
     <section ref={ref} className="screen overflow-hidden px-4 pt-14 pb-20" style={{ background: `linear-gradient(180deg, #43070633, #43070655), url(${wall}) top center / 100% auto repeat-y, #5a2a0a` }}>
-      <div className="absolute inset-x-0 top-0"><Frieze /></div>
+      <div className="relative -mx-4 -mt-14 mb-6"><Frieze /><Ticker heading={text.ads.tickerHeading} /></div>
       <div className="scroll-paper relative" style={{ borderImageSource: `url(${scroll})` }}>
         <Mandala className="absolute top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 opacity-[.07]" />
         <motion.p {...reveal} className="relative px-2 pt-2 text-center text-[17px] leading-8 font-semibold text-sandal">{text.invite.message}</motion.p>

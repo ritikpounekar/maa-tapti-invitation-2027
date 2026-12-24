@@ -1,15 +1,14 @@
 import { motion } from 'framer-motion';
 import { MessageCircle, Phone, RotateCcw, MapPin, Share2 } from 'lucide-react';
 import { Divider, Frieze, Mandala } from './Decor';
+import Ticker from './Ticker';
+import AdGallery from './AdGallery';
+import ShareButton from './ShareButton';
 import lotus from '../assets/web/lotus.webp';
-import { assets, contact, credit, share, siteUrl, text } from '../data/invitationConfig';
+import { assets, contact, credit, text } from '../data/invitationConfig';
 
 const wa = (n, msg) => `https://wa.me/91${n}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
 const tel = (n) => `tel:+91${n}`;
-// siteUrl khaali ho to jo page khula hai uska link (file se khola ho to link nahi judta)
-const pageLink = () => siteUrl || (location.protocol.startsWith('http') ? location.href.split('#')[0] : '');
-const shareHref = () => `https://wa.me/?text=${encodeURIComponent(`${share.message} ${pageLink()}`.trim())}`;
-
 function Place({ lines, className }) {
   return (
     <div className={`absolute rounded-xl bg-ivory/90 px-3 py-1.5 text-center font-display leading-6 text-maroon shadow-lg ${className}`}>
@@ -33,7 +32,8 @@ function Link({ label }) {
 export default function Journey({ onReplay }) {
   const t = text.journey;
   return (
-    <section className="screen parchment overflow-hidden pb-6 text-center">
+    <section className="screen parchment overflow-hidden pb-[calc(2rem+env(safe-area-inset-bottom))] text-center">
+      <Ticker reverse />
       <Frieze />
       <div className="relative h-80 overflow-hidden">
         <motion.img src={assets.ghat} alt="मुलताई ताप्ती सरोवर घाट" className="h-full w-full object-cover" style={{ objectPosition: '30% 50%' }} initial={{ scale: 1.2 }} whileInView={{ scale: 1, objectPosition: '55% 50%' }} viewport={{ once: true }} transition={{ duration: 9, ease: 'easeOut' }} />
@@ -50,6 +50,8 @@ export default function Journey({ onReplay }) {
         ))}
       </div>
 
+      <AdGallery />
+
       <Link />
       <div className="relative h-60 overflow-hidden">
         <motion.img src={assets.surat} alt="सूरत समुद्र संगम" loading="lazy" className="h-full w-full object-cover" initial={{ scale: 1.15, objectPosition: '20% 50%' }} whileInView={{ scale: 1, objectPosition: '45% 50%' }} viewport={{ once: true }} transition={{ duration: 8, ease: 'easeOut' }} />
@@ -65,27 +67,29 @@ export default function Journey({ onReplay }) {
         <img src={assets.poster} alt="निमंत्रण पत्रिका" loading="lazy" className="relative mx-auto mt-4 w-[88%] rounded-lg border-4 border-gold shadow-xl" />
         <Divider className="my-4" />
         <p className="font-display text-xl text-[#9a6418]">{contact.heading}</p>
-        <p className="font-display text-2xl text-maroon">{contact.name}</p>
-        <p className="mt-1 text-lg font-bold text-sandal">
-          {contact.phones.map((n, i) => (
-            <span key={n}>{i > 0 && ' • '}<a href={tel(n)}>{n}</a></span>
+        <ul className="relative mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-xl border-2 border-gold bg-gold/60">
+          {contact.members.map((m, i) => (
+            <li key={m.name} className={`bg-[#fffaec] px-1.5 py-2 ${i === 0 ? 'col-span-2' : ''}`}>
+              <p className={`font-display leading-7 text-maroon ${i === 0 ? 'text-xl' : 'text-base'}`}>{m.name}</p>
+              <p className="flex justify-center gap-3 text-base font-bold text-sandal">
+                {m.phones.map((n) => <a key={n} href={tel(n)} className="py-0.5 whitespace-nowrap tabular-nums">{n}</a>)}
+              </p>
+            </li>
           ))}
-        </p>
+        </ul>
         <div className="relative mt-4 flex flex-col gap-3">
-          <a href={wa(contact.phones[0], contact.whatsappMessage)} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#14632f] bg-gradient-to-b from-[#3ccd6c] to-[#1b8a42] py-3 font-bold text-white shadow-[0_5px_0_#105226,0_10px_18px_#0004]">
+          <a href={wa(contact.members[0].phones[0], contact.whatsappMessage)} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#14632f] bg-gradient-to-b from-[#3ccd6c] to-[#1b8a42] py-3 font-bold text-white shadow-[0_5px_0_#105226,0_10px_18px_#0004]">
             <MessageCircle size={20} />{contact.whatsappLabel}
           </a>
-          <a href={tel(contact.phones[0])} className="gold-btn flex items-center justify-center gap-2 py-3"><Phone size={19} />{contact.callLabel}</a>
-          <a href={shareHref()} onClick={(e) => { e.currentTarget.href = shareHref(); }} target="_blank" rel="noreferrer" className="share-btn">
-            <Share2 size={19} className="shrink-0" />{share.label}
-          </a>
+          <a href={tel(contact.members[0].phones[0])} className="gold-btn flex items-center justify-center gap-2 py-3"><Phone size={19} />{contact.callLabel}</a>
+          <ShareButton />
           <button onClick={onReplay} className="mx-auto mt-1 flex items-center gap-1.5 text-sm font-semibold text-maroon underline underline-offset-4">
             <RotateCcw size={15} />{t.replay}
           </button>
         </div>
       </div>
 
-      <footer className="mx-5 mt-8 rounded-xl border-2 border-gold p-1">
+      <footer className="mx-5 mt-12 rounded-xl border-2 border-gold p-1">
         <div className="rounded-lg border border-gold/70 px-2 py-3 text-[13px] text-sandal">
           <p className="font-bold">{credit.lines[0]}</p>
           <p>{credit.lines[1]}</p>

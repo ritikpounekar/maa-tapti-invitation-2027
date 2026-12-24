@@ -5,6 +5,7 @@ import Gate from './components/Gate';
 import Darshan from './components/Darshan';
 import Details from './components/Details';
 import Journey from './components/Journey';
+import useReady from './useReady';
 import { Petals } from './components/Decor';
 import { assets, timers } from './data/invitationConfig';
 
@@ -16,6 +17,7 @@ export default function App() {
   const [hint, setHint] = useState(false);
   const audio = useRef(null);
   const details = useRef(null);
+  const ready = useReady();
 
   const play = useCallback(() => {
     audio.current?.play().then(() => setHint(false)).catch(() => setHint(true));
@@ -30,7 +32,7 @@ export default function App() {
 
   // 1) 5 second tak tap nahi hua to darwaze khud khulein
   useEffect(() => {
-    if (open) return;
+    if (open || !ready) return;
     window.scrollTo(0, 0);
     document.documentElement.style.overflow = 'hidden';
     const id = setTimeout(openGate, timers.autoOpenMs);
@@ -38,7 +40,7 @@ export default function App() {
       clearTimeout(id);
       document.documentElement.style.overflow = '';
     };
-  }, [open, openGate]);
+  }, [open, openGate, ready]);
 
   // 2) Darshan par ruke rahein to aage scroll; koi bhi touch/scroll ise cancel karta hai
   useEffect(() => {
@@ -75,7 +77,7 @@ export default function App() {
       <audio ref={audio} src={assets.song} loop preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <AudioButton playing={playing} showHint={hint} onToggle={toggle} />
       <Petals />
-      <Gate open={open} onOpen={openGate} />
+      {ready ? <Gate open={open} onOpen={openGate} /> : <div className="loader" role="status"><span>ॐ</span><p>॥ जय माँ ताप्ती ॥</p></div>}
       <main className="phone">
         <Darshan open={open} onNext={() => details.current?.scrollIntoView({ behavior: 'smooth' })} />
         <Details ref={details} />

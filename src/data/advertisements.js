@@ -10,6 +10,7 @@ const files = import.meta.glob('../assets/ads/*.{png,jpg,jpeg,webp}', { eager: t
 const list = [
   { id: 'sarthak-metals', name: 'सार्थक मेटल्स', image: 'sarthak-metals.png', phone: '9425440497', active: true, link: '' },
   { id: 'new-jain-bartan', name: 'न्यू जैन बर्तन भण्डार', image: 'new-jain-bartan-bhandar.png', phone: '9425659440', active: true, link: '' },
+  { id: 'dynamic-solution-classes', name: 'Dynamic Solution Classes', image: 'dynamic-solution-classes.png', phone: '8103332901', active: true, link: '' },
 ];
 
 export const ads = list.filter((a) => a.active).map((a) => ({ ...a, src: files[`../assets/ads/${a.image}`] })).filter((a) => a.src);

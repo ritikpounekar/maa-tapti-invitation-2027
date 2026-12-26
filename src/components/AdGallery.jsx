@@ -91,7 +91,7 @@ export default function AdGallery() {
         {[0, 1, 2].map((copy) => set.map((s, i) => (
           <div key={`${copy}-${s.id}-${i}`} className="card3d mr-3 flex h-[310px] w-[290px] shrink-0 flex-col p-2" aria-hidden={copy !== 1}>
             <button className="min-h-0 flex-1" tabIndex={copy === 1 ? 0 : -1} aria-label={`${s.name} बड़ा देखें`} onClick={() => setIndex(slides.indexOf(s))}>
-              {s.cta ? <Cta /> : <img src={s.src} alt={s.name} loading="lazy" draggable="false" className="h-full w-full rounded-lg object-contain" />}
+              {s.cta ? <Cta /> : <img src={s.src} alt={s.name} fetchPriority="low" decoding="async" draggable="false" className="h-full w-full rounded-lg object-contain" />}
             </button>
             {!s.cta && (
               <div className="pt-1">

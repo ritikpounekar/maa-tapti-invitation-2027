@@ -75,7 +75,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <audio ref={audio} src={assets.song} loop preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <audio ref={audio} src={assets.song} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <AudioButton playing={playing} showHint={hint} onToggle={toggle} />
       <Petals />
       <ScrollHint active={open} />

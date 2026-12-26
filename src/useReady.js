@@ -15,7 +15,7 @@ export default function useReady() {
       document.fonts?.load('32px "Rozha One"', 'माँ ताप्ती'),
       document.fonts?.load('600 16px "Noto Serif Devanagari"', 'निमंत्रण'),
     ]).catch(() => {});
-    const limit = new Promise((r) => setTimeout(r, 8000));
+    const limit = new Promise((r) => setTimeout(r, 6000));
     Promise.race([all, limit]).then(() => setReady(true));
   }, []);
   return ready;

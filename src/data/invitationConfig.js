@@ -22,17 +22,8 @@ export const assets = { murti, ghat, surat, gallery: [yatra2, yatra1, yatra3, ya
 // YAHAN APNI WEBSITE KA LINK DALEIN
 export const siteUrl = 'https://maa-tapti-padyatra-nimantran-2027.vercel.app';
 
-export const share = {
-  label: 'अन्य श्रद्धालुओं को निमंत्रण भेजें',
-  title: 'माँ ताप्ती सम्पूर्ण परिक्रमा पदयात्रा 2027',
-  sheetTitle: 'निमंत्रण साझा करें',
-  hint: 'Instagram/Snapchat के लिए फ़ोन का शेयर मेन्यू खुलेगा।',
-  message:
-    '॥ जय माँ ताप्ती ॥\n\nसूर्यपुत्री माँ ताप्ती के पावन आशीर्वाद से आप सपरिवार सादर आमंत्रित हैं।\n\n*माँ ताप्ती सम्पूर्ण परिक्रमा पदयात्रा 2027*\n02 जनवरी से 04 मार्च 2027 — मुलताई से सूरत तक\n\nनिमंत्रण देखें:',
-};
-
 export const timers = {
-  autoOpenMs: 6500,    // itni der tak button na dabaya to darwaze khud khulenge
+  autoOpenMs: 5000,    // itni der tak button na dabaya to darwaze khud khulenge
   autoScrollMs: 5000,  // darwaze khulne ke baad itni der rukne par neeche scroll
 };
 
@@ -69,11 +60,11 @@ export const text = {
   },
   // Poster par likhi zaroori soochna. Dikhani ho to show: true karein.
   notice: {
-    show: false,
+    show: true,
     lines: [
-      'पदयात्रा में शामिल होने हेतु पंजीयन कराना आवश्यक है।',
-      'सभी पदयात्रियों को 01 जनवरी दोपहर तक मुलताई पहुँचना अनिवार्य है।',
-      '01 जनवरी 2027, शाम 04 बजे — पूजन व निशान यात्रा',
+      'पदयात्रा में शामिल होने हेतु पंजीयन कराना आवश्यक है। सभी पदयात्रियों को 01 जनवरी 2027 दोपहर तक मुलताई पहुँचना अनिवार्य है।',
+      'शुभारंभ: 01 जनवरी 2027, शुक्रवार शाम 04:00 बजे — पूजन व निशान यात्रा',
+      'विशेष: कोई भी भक्त कितने भी समय के लिए सम्मिलित हो सकता है। (मुलताई उद्गम से समुद्र संगम सूरत तथा सूरत से उद्गम मुलताई तक)',
     ],
   },
   journey: {
@@ -99,14 +90,14 @@ export const details = [
 ];
 
 export const contact = {
-  heading: 'संपर्क:',
+  heading: 'पंजीयन एवं यात्रा सेवा सहयोग हेतु हमारे कार्यकर्ताओं से संपर्क करें',
   // pehle member ka pehla number WhatsApp + Call button par
   members: [
-    { name: 'संजय (राजू) पाटनकर', phones: ['9425440540', '7999842933'] },
+    { role: 'संयोजक:', name: 'संजय (राजू) पाटनकर', phones: ['9425440540', '7999842933'] },
     { name: 'पं. सौरभ जोशी', phones: ['7415696929'] },
-    { name: 'सुनील वानखेडे', phones: ['9340165507'] },
+    { name: 'सुनिल वानखेड़े', phones: ['9340165507'] },
     { name: 'राजेश जैन', phones: ['9425663963'] },
-    { name: 'ललित हारोडे', phones: ['9406567460'] },
+    { name: 'ललित हारोड़े', phones: ['9406567460'] },
   ],
   whatsappMessage:
     'जय माँ ताप्ती! मुझे माँ ताप्ती सम्पूर्ण परिक्रमा पदयात्रा 2027 के बारे में जानकारी चाहिए।',

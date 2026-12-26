@@ -97,3 +97,7 @@ body { margin: 0; background: #2a0808; font-family: var(--font-serif); -webkit-t
 .ad-strip { scrollbar-width: none; overscroll-behavior-x: contain; }
 .ad-strip::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .ticker > div { overflow-x: auto; } }
+.wa-btn { display: flex; align-items: center; justify-content: center; gap: .4rem; border: 2px solid #14632f; border-radius: .75rem; background: linear-gradient(#3ccd6c, #1b8a42); color: #fff; font-weight: 700; box-shadow: 0 4px 0 #105226; }
+.scroll-hint { position: fixed; z-index: 45; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); translate: -50% 0; width: max-content; max-width: calc(100vw - 24px); border-radius: 999px; padding: 8px 14px; font-size: 12px; animation: pulse-hint 1.8s ease-in-out infinite; }
+@keyframes pulse-hint { 50% { scale: 1.04; } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }

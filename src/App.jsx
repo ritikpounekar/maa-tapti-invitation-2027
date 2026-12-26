@@ -5,6 +5,7 @@ import Gate from './components/Gate';
 import Darshan from './components/Darshan';
 import Details from './components/Details';
 import Journey from './components/Journey';
+import ScrollHint from './components/ScrollHint';
 import useReady from './useReady';
 import { Petals } from './components/Decor';
 import { assets, timers } from './data/invitationConfig';
@@ -77,6 +78,7 @@ export default function App() {
       <audio ref={audio} src={assets.song} loop preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <AudioButton playing={playing} showHint={hint} onToggle={toggle} />
       <Petals />
+      <ScrollHint active={open} />
       {ready ? <Gate open={open} onOpen={openGate} /> : <div className="loader" role="status"><span>ॐ</span><p>॥ जय माँ ताप्ती ॥</p></div>}
       <main className="phone">
         <Darshan open={open} onNext={() => details.current?.scrollIntoView({ behavior: 'smooth' })} />

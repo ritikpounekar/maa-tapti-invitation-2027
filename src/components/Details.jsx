@@ -47,8 +47,8 @@ export default forwardRef(function Details(_, ref) {
           })}
         </div>
         {text.notice.show && (
-          <div className="card3d relative mt-5 space-y-1 p-3 text-center text-sm font-semibold text-maroon">
-            {text.notice.lines.map((l) => <p key={l}>{l}</p>)}
+          <div className="relative mt-5 divide-y divide-gold/60 rounded-xl border-2 border-gold bg-[#fffaec] px-3 py-1 text-center text-sm leading-6 font-semibold text-maroon shadow-[inset_0_0_0_3px_#fffaec,inset_0_0_0_4px_#e9bd5c]">
+            {text.notice.lines.map((l) => <p key={l} className="py-2">{l}</p>)}
           </div>
         )}
         <Divider className="mt-5" />

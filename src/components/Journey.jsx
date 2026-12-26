@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone, RotateCcw, MapPin, Share2 } from 'lucide-react';
+import { MessageCircle, Phone, RotateCcw, MapPin } from 'lucide-react';
 import { Divider, Frieze, Mandala } from './Decor';
 import Ticker from './Ticker';
 import AdGallery from './AdGallery';
-import ShareButton from './ShareButton';
+import NameShare from './NameShare';
+import Workers from './Workers';
 import lotus from '../assets/web/lotus.webp';
 import { assets, contact, credit, text } from '../data/invitationConfig';
 
@@ -50,7 +51,7 @@ export default function Journey({ onReplay }) {
         ))}
       </div>
 
-      <AdGallery />
+      <div data-step><AdGallery /></div>
 
       <Link />
       <div className="relative h-60 overflow-hidden">
@@ -66,10 +67,11 @@ export default function Journey({ onReplay }) {
         <p className="relative text-[17px] leading-8 font-semibold text-sandal">{t.closing}</p>
         <img src={assets.poster} alt="निमंत्रण पत्रिका" loading="lazy" className="relative mx-auto mt-4 w-[88%] rounded-lg border-4 border-gold shadow-xl" />
         <Divider className="my-4" />
-        <p className="font-display text-xl text-[#9a6418]">{contact.heading}</p>
+        <h3 data-step className="px-7 font-display text-lg leading-7 text-[#9a6418]">{contact.heading}</h3>
         <ul className="relative mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-xl border-2 border-gold bg-gold/60">
           {contact.members.map((m, i) => (
             <li key={m.name} className={`bg-[#fffaec] px-1.5 py-2 ${i === 0 ? 'col-span-2' : ''}`}>
+              {m.role && <p className="text-xs font-bold text-sandal">{m.role}</p>}
               <p className={`font-display leading-7 text-maroon ${i === 0 ? 'text-xl' : 'text-base'}`}>{m.name}</p>
               <p className="flex justify-center gap-3 text-base font-bold text-sandal">
                 {m.phones.map((n) => <a key={n} href={tel(n)} className="py-0.5 whitespace-nowrap tabular-nums">{n}</a>)}
@@ -77,12 +79,15 @@ export default function Journey({ onReplay }) {
             </li>
           ))}
         </ul>
-        <div className="relative mt-4 flex flex-col gap-3">
-          <a href={wa(contact.members[0].phones[0], contact.whatsappMessage)} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#14632f] bg-gradient-to-b from-[#3ccd6c] to-[#1b8a42] py-3 font-bold text-white shadow-[0_5px_0_#105226,0_10px_18px_#0004]">
-            <MessageCircle size={20} />{contact.whatsappLabel}
+        <div className="relative mt-3 grid grid-cols-[1.5fr_1fr] gap-2">
+          <a href={wa(contact.members[0].phones[0], contact.whatsappMessage)} target="_blank" rel="noreferrer" className="wa-btn px-1 py-2.5 text-[13px] whitespace-nowrap">
+            <MessageCircle size={16} />{contact.whatsappLabel}
           </a>
-          <a href={tel(contact.members[0].phones[0])} className="gold-btn flex items-center justify-center gap-2 py-3"><Phone size={19} />{contact.callLabel}</a>
-          <ShareButton />
+          <a href={tel(contact.members[0].phones[0])} className="gold-btn flex items-center justify-center gap-1.5 py-2.5 text-[13px]"><Phone size={15} />{contact.callLabel}</a>
+        </div>
+        <Workers />
+        <NameShare />
+        <div className="relative mt-4 flex">
           <button onClick={onReplay} className="mx-auto mt-1 flex items-center gap-1.5 text-sm font-semibold text-maroon underline underline-offset-4">
             <RotateCcw size={15} />{t.replay}
           </button>

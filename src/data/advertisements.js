@@ -3,7 +3,6 @@
 //  1) Card ki photo  src/assets/ads/  mein daalein (.webp, 300 KB se kam, taaki jaldi khule)
 //  2) Neeche list mein ek entry copy karke badlein
 //  Kram (order) yahi rahega. Band karna ho to active: false
-//  "Aap bhi prachar karwayein" card apne aap sabse aakhir mein aata hai.
 // ============================================================
 const files = import.meta.glob('../assets/ads/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
 

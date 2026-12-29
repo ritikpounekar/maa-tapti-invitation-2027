@@ -12,6 +12,7 @@ const list = [
   { id: 'dynamic-solution-classes', name: 'Dynamic Solution Classes', image: 'dynamic-solution-classes.webp', phone: '8103332901', active: true, link: '' },
   { id: 'shri-tapi-auto', name: 'श्री तापी आटो इलेक्ट्रिकस', image: 'shri-tapi-auto-electrics.webp', phone: '9424481210', active: true, link: '' },
   { id: 'kabir-tyre', name: 'Kabir Tyre & Alignment', image: 'kabir-tyre.webp', phone: '9425685268', active: true, link: '' },
+  { id: 'tapti-traders', name: 'Tapti Treders & Agriculture Equipment', image: 'tapti-traders.webp', phone: '9406671600', active: true, link: '' },
 ];
 
 export const ads = list.filter((a) => a.active).map((a) => ({ ...a, src: files[`../assets/ads/${a.image}`] })).filter((a) => a.src);

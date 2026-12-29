@@ -82,7 +82,7 @@ export default function AdGallery() {
               <img src={s.src} alt={s.name} fetchPriority="low" decoding="async" draggable="false" className="h-full w-full rounded-lg object-contain" />
             </button>
               <div className="pt-1">
-                <p className="truncate font-display text-lg text-maroon">{s.name}</p>
+                <p className="line-clamp-2 font-display text-lg leading-6 text-maroon">{s.name}</p>
                 {s.phone && <a href={`tel:+91${s.phone}`} tabIndex={copy === 1 ? 0 : -1} className="text-sm font-bold text-sandal">{s.phone}</a>}
                 {s.link && <a href={s.link} target="_blank" rel="noreferrer" className="ml-3 text-sm font-bold text-maroon underline">वेबसाइट</a>}
               </div>

@@ -94,7 +94,13 @@ export default function Journey({ onReplay }) {
         </div>
       </div>
 
-      <footer className="mx-5 mt-12 rounded-xl border-2 border-gold p-1">
+      <div data-step className="mx-5 mt-8 rounded-xl border-2 border-gold bg-[#fffaec] p-3 shadow-lg">
+        <h3 className="font-display text-lg leading-7 text-maroon">📲 Instagram पर भी निमंत्रण देखें</h3>
+        <p className="mt-1 text-[13px] leading-5 font-semibold text-sandal">हमारी रील को Like और Share करें, ताकि अधिक से अधिक श्रद्धालुओं तक माँ ताप्ती का निमंत्रण पहुँचे।</p>
+        <a href="https://www.instagram.com/reel/DhiTJALoHCi/" target="_blank" rel="noreferrer" className="gold-btn mt-3 block py-2.5">रील देखें • Like &amp; Share करें</a>
+      </div>
+
+      <footer className="mx-5 mt-6 rounded-xl border-2 border-gold p-1">
         <div className="rounded-lg border border-gold/70 px-2 py-3 text-[13px] text-sandal">
           <p className="font-bold">{credit.lines[0]}</p>
           <p>{credit.lines[1]}</p>
